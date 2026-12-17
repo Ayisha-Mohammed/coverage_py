@@ -1081,6 +1081,12 @@ class Coverage(TConfigurable):
             self._data = mapped_data
             self._data_to_close.append(mapped_data)
 
+    def get_percentage(self) -> float:
+        """Return the total percentage covered as a float, without writing a report."""
+        self._prepare_data_for_reporting()
+        reporter = SummaryReporter(self)
+        return reporter.get_percentage()
+
     def report(
         self,
         morfs: Iterable[TMorf] | None = None,

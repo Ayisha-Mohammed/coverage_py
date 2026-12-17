@@ -187,6 +187,19 @@ class SummaryReporter:
         for end_line in end_lines:
             self.write(end_line)
 
+    def get_percentage(self, morfs: Iterable[TMorf] | None = None) -> float:
+        """Return the total percentage covered."""
+        self.coverage.get_data().set_query_contexts(self.config.report_contexts)
+
+        for _fr, analysis in get_analysis_to_report(self.coverage, morfs):
+            self.total += analysis.numbers
+
+        if not self.total.n_files:
+            raise NoDataError("No data to report.")
+
+        return self.total.pc_covered
+
+
     def report(self, morfs: Iterable[TMorf] | None, outfile: IO[str] | None = None) -> float:
         """Writes a report summarizing coverage statistics per module.
 

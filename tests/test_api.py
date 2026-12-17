@@ -62,6 +62,27 @@ class ApiTest(CoverageTest):
         here = self.clean_files(here, ["*.pyc", "__pycache__", "*$py.class"])
         assert_count_equal(here, files)
 
+    
+    def test_get_percentage(self) -> None:
+        self.make_file("mycode.py", "a = 1\nb = 2\n")
+
+        cov = coverage.Coverage()
+        self.start_import_stop(cov, "mycode")
+
+        assert cov.get_percentage() == 100
+
+    def test_get_percentage_with_partial_coverage(self) -> None:
+        self.make_file(
+        "mycode.py",
+        "def unused():\n    a = 1\n",
+    )
+        cov = coverage.Coverage()
+        self.start_import_stop(cov, "mycode")
+
+        assert cov.get_percentage() == 50
+
+
+
     def test_unexecuted_file(self) -> None:
         cov = coverage.Coverage()
 
